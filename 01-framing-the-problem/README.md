@@ -35,15 +35,15 @@ es un stakeholder secundario: a ellos se les reportan los problemas de calidad d
 | Bounce rate por canal | sesiones con `bounces` = 1 ÷ sesiones | Qué canal trae visitas que se van sin mirar nada |
 | *(contexto)* Sesiones por canal | nº de sesiones por `channelGrouping` | Tamaño de cada canal: una tasa alta con 10 visitas no vale lo mismo que con 10.000 |
 
-Definiciones clave: **1 fila ≈ 1 sesión** (a verificar en la Fase 3) · **bounce** = ver una sola página y salir ·
+Definiciones clave: **1 fila = 1 sesión** (se valida en la fase de preparación de datos) · **bounce** = ver una sola página y salir ·
 **tasa de conversión ≠ CTR** (CTR = clics ÷ impresiones; aquí no hay datos de clics).
 
 ## 4. Limitaciones
 
 - **No hay datos de coste por canal.** Puedo decir qué canal *vende más*, pero no cuál es *más rentable* (ROI).
-- Hipótesis a comprobar en la Fase 3: posibles sesiones duplicadas y valores de región vacíos.
+- Calidad de datos a validar en la preparación: posibles sesiones duplicadas y valores de región vacíos.
 
-## Interview pitch (EN)
+## Summary (EN)
 
 > I worked for the US Head of Marketing of the Google Merchandise Store, who needed to know which channels to
 > invest in and to prove it to leadership. My question was: between October 1 and December 31, 2016, which
