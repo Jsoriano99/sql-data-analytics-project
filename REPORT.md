@@ -5,14 +5,19 @@
 | **Prepared for** | Head of Marketing, US |
 | **Period covered** | October 1 to December 31, 2016 |
 | **Time zone** | Pacific Time (US) |
-| **Status** | Work in progress: sections 1 to 4 drafted, sections 5 and 6 pending |
+| **Status** | Work in progress: findings drafted, recommendations pending |
 | **Last updated** | December 28, 2026 |
 
 ## 1. Executive summary
 
 The marketing team needs to know which acquisition channels drive sales, and to be able to prove it to leadership.
-This report builds towards that answer. The findings so far describe when customers visit, when they buy, and which devices and regions bring revenue:
+The main findings are:
 
+- **Referral is the strongest channel.** It has the highest conversion rate (6.58%) and brings 44% of revenue with 22%
+  of sessions.
+- **Affiliates and Social barely sell.** They have the lowest conversion rates (0.13% and 0.17%) and together bring
+  about 0.2% of revenue.
+- **Most visitors do not come back.** Eight in ten visited only once during the quarter.
 - **Traffic grows for the holiday season.** Sessions rise from late November, peak on Monday, December 19, and fall
   before Christmas.
 - **Traffic is concentrated on working days.** An average weekday brings about 1,217 sessions, against 740 on a
@@ -20,8 +25,6 @@ This report builds towards that answer. The findings so far describe when custom
 - **Monday combines high traffic with the best conversion rate:** 3.46%, against 3.05% for the whole period.
 - **Mobile is underused as a sales channel.** It brings 24% of sessions but less than 5% of revenue.
 - **Washington and Illinois stand out on mobile.** Together they bring 5% of mobile sessions and 20% of mobile revenue.
-
-The comparison between channels, which answers the main business question, is still to come (section 5).
 
 ## 2. Objective and scope
 
@@ -154,17 +157,85 @@ budget.
 **Limitation:** 59% of mobile sessions have no region, so the real weight of each region could be different. Data
 Engineering should review how the region is recorded.
 
-## 5. Next sections
+### 4.5 Retention
 
-- Retention: new and returning visitors
-- Acquisition: visits that leave after one page
-- Acquisition and monetization by channel, **which answers the main business question**
+**Question:** do visitors come back?
 
-## 6. Recommendations
+![Ring chart of 70,037 visitors. 79.9% visited once and 20.1% visited more than once.](assets/visitors_by_number_of_visits.png)
 
-To be written once the channel analysis is complete.
+| Visitor type | Visitors | Share |
+|--------------|---------:|------:|
+| New | 64,488 | 79.0% |
+| Returning | 17,192 | 21.0% |
 
-## 7. Limitations
+*A visitor who came for the first time and returned within the quarter counts in both groups (11,643 people), so the two
+rows add up to more than the 70,037 individual visitors.*
+
+**Conclusion:** the store attracts new visitors well, but 80% of all visitors came only once during the quarter. The next
+step is to give them a reason to return: start with reminder emails and retargeting ads, then test a loyalty programme.
+
+### 4.6 Acquisition
+
+**Question:** how many visits end after a single page?
+
+| Sessions | Bounces | Bounce rate |
+|---------:|--------:|------------:|
+| 99,099 | 32,203 | 32.5% |
+
+**Conclusion:** one in three visits ends on the first page. This average hides large differences between channels, shown
+in the next section.
+
+### 4.7 Acquisition by channel
+
+**Question:** which channels bring visitors who stay?
+
+![Bar chart of bounce rate by channel. Affiliates 50.7%, Direct 46.2%, Social 45.7%, Display 34.3%, Paid Search 33.7%, Organic Search 31.8% and Referral 15.1%.](assets/bounce_rate_by_channel.png)
+
+| Channel | Sessions | Bounce rate | Pages per session | Time on site per session |
+|---------|---------:|------------:|------------------:|-------------------------:|
+| Organic Search | 39,936 | 31.8% | 5.74 | 190 s |
+| Referral | 21,739 | 15.1% | 8.16 | 258 s |
+| Direct | 20,726 | 46.2% | 4.74 | 164 s |
+| Social | 7,075 | 45.7% | 2.63 | 90 s |
+| Paid Search | 6,839 | 33.7% | 5.79 | 177 s |
+| Display | 2,005 | 34.3% | 5.25 | 170 s |
+| Affiliates | 779 | 50.7% | 2.66 | 126 s |
+
+**Conclusion:** Referral brings the most engaged visitors: they leave least, see the most pages and stay the longest.
+Affiliates, Direct and Social lose about half of their visits on the first page, so the pages where those visitors land
+should be reviewed first.
+
+### 4.8 Acquisition and monetization by channel
+
+**Question:** which channels have the highest and lowest conversion rate, and how much revenue does each one bring?
+
+![Bar chart of conversion rate by channel. Referral 6.58%, Direct 2.50%, Paid Search 2.31%, Organic Search 2.17%, Display 1.70%, Social 0.17% and Affiliates 0.13%.](assets/conversion_rate_by_channel.png)
+
+![Bar chart comparing the share of sessions and revenue by channel. Referral has 21.9% of sessions and 44.0% of revenue, Direct 20.9% and 31.0%, and Organic Search 40.3% and 20.1%.](assets/sessions_vs_revenue_by_channel.png)
+
+| Channel | Sessions | Conversions | Conversion rate | Revenue | Share of revenue |
+|---------|---------:|------------:|----------------:|--------:|-----------------:|
+| Referral | 21,739 | 1,431 | 6.58% | $177,011 | 44.0% |
+| Direct | 20,726 | 518 | 2.50% | $124,718 | 31.0% |
+| Paid Search | 6,839 | 158 | 2.31% | $13,969 | 3.5% |
+| Organic Search | 39,936 | 866 | 2.17% | $80,724 | 20.1% |
+| Display | 2,005 | 34 | 1.70% | $4,728 | 1.2% |
+| Social | 7,075 | 12 | 0.17% | $817 | 0.2% |
+| Affiliates | 779 | 1 | 0.13% | $13 | <0.1% |
+| **Total** | **99,099** | **3,020** | **3.05%** | **$401,982** | **100%** |
+
+**Conclusion:** Referral has the highest conversion rate and brings the most revenue. Affiliates has the lowest, very
+close to Social, and neither brings significant sales. Direct should not be overlooked: almost half of its visits leave
+at once, but it still brings 31% of revenue. Organic Search is the largest source of visits and converts below average.
+
+**Limitation:** 85% of Referral sessions do not record which website sent the visitor. Before investing in this channel,
+Data Engineering should find out where that traffic comes from.
+
+## 5. Recommendations
+
+To be written with the final conclusions of the project.
+
+## 6. Limitations
 
 - **No cost data.** The report can show which channel sells more, not which one is more profitable.
 - **One time zone for the whole country.** Days follow Pacific Time, so for visitors in the east of the US a day in this
