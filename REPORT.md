@@ -113,7 +113,7 @@ with the fewest visits and the lowest conversion rate.
 
 **Question:** which devices bring visits, and which bring revenue?
 
-![Bar chart comparing the share of sessions and revenue by device. Mobile has 24.4% of sessions and 4.7% of revenue.](assets/share_by_device.png)
+![Two ring charts with the share of sessions and of revenue by device. Desktop has 71.9% of sessions and 94.4% of revenue, mobile 24.4% and 4.7%, and tablet 3.7% and 0.8%.](assets/sessions_vs_revenue_by_device.png)
 
 | Device | Sessions | Share of sessions | Revenue | Share of revenue | Revenue per session |
 |--------|---------:|------------------:|--------:|-----------------:|--------------------:|
@@ -123,8 +123,10 @@ with the fewest visits and the lowest conversion rate.
 | **Total** | **99,099** | **100%** | **$401,982** | **100%** | **$4.06** |
 
 **Conclusion:** one in four visits comes from a mobile phone, but mobile generates less than 5% of revenue. A desktop
-visit is worth almost seven times as much. Improving the mobile shopping experience should be a priority, starting with a
-review of where mobile visitors leave before buying.
+visit is worth almost seven times as much. Improving the mobile shopping experience is the clearest opportunity: start
+with an easier site to use on a phone, a shorter checkout and offers for mobile visitors. A dedicated app is worth
+considering only once those changes show results. The data does not explain why mobile sells less, so each change should
+be tested.
 
 ### 4.4 Mobile engagement and monetization by region
 
