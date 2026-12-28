@@ -6,13 +6,15 @@
 -- =============================================================================
 USE gms_project;
 
--- All results by day are in UTC. Run this on every new connection.
+-- All results by day are in UTC. Run this on every new connection: without it,
+-- FROM_UNIXTIME uses the time zone of the computer and the days change.
 SET time_zone = '+00:00';
 
 -- -----------------------------------------------------------------------------
 -- 1. Website engagement by day
 -- -----------------------------------------------------------------------------
 -- 1a. Unique sessions per date
+--     In UTC the last hours of December 31 (Pacific Time) fall on 2017-01-01.
 SELECT
     COUNT(DISTINCT(CONCAT(fullvisitorid, '-', visitid))) AS sessions,
     DATE_FORMAT(FROM_UNIXTIME(date), '%Y-%m-%d') AS fecha

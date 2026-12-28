@@ -47,6 +47,8 @@ LIMIT 5;
 -- 5. Inspect one repeated key in Pacific Time (UTC-8 in winter)
 --    Result: 2016-11-30 23:55:25 and 2016-12-01 00:00:17
 --    One visit split at midnight, not a duplicate: nothing is deleted.
+--    The 8 hours are subtracted only here, because the source files are cut at
+--    midnight Pacific Time. Every other query stays in UTC.
 -- -----------------------------------------------------------------------------
 SELECT
     CONCAT(fullvisitorid, '-', visitid) AS unique_session_id,

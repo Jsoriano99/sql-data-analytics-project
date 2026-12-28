@@ -12,8 +12,8 @@
 The marketing team needs to know which acquisition channels drive sales, and to be able to prove it to leadership.
 This report builds towards that answer. The findings so far describe when customers visit and when they buy:
 
-- **Traffic is concentrated on working days.** An average weekday brings about 1,217 sessions, against 741 on a
-  weekend day (39% fewer). Tuesday is the busiest day.
+- **Traffic is concentrated on working days** and drops at the weekend. Tuesday has the most sessions, counting days
+  in UTC.
 - **About 3 in every 100 sessions end in a purchase:** 3,020 conversions from 99,099 sessions (3.05%).
 - **The busiest day is not the one that converts best.** Monday shows the highest conversion rate and the weekend
   the lowest *(preliminary, see section 4.2)*.
@@ -51,6 +51,19 @@ The analysis uses three monthly files of US website sessions, combined into a si
 | Does the visit ID identify a session on its own? | No, some are repeated | Combine visitor ID and visit ID into one session key |
 | Is the combined key unique? | All but 2 keys, which appear twice each | Keep all rows and count each key as one session |
 
+### Time zone
+
+The timestamps are stored in UTC. Two time zones appear in this report, each for a reason:
+
+| Where | Time zone | Why |
+|-------|-----------|-----|
+| Repeated keys (this section) | Pacific Time | The source files appear to be cut at midnight Pacific Time, so the split is only visible in that zone |
+| Results by day (section 4) | UTC | One fixed zone for every query, with no change for daylight saving time |
+
+Totals for the whole period do not depend on the time zone. Results by day do: see section 7.
+
+### Repeated keys
+
 The two repeated keys belong to visits that started minutes before midnight, Pacific Time, on the last day of a
 month. This is consistent with the analytics tool splitting a visit in two when the date changes, so they are not
 loading errors. The dataset therefore contains **99,099 unique sessions**.
@@ -66,21 +79,17 @@ loading errors. The dataset therefore contains **99,099 unique sessions**.
 
 ![Bar chart of unique sessions by day of the week. Tuesday is highest with 17,343 and Sunday lowest with 9,599.](assets/sessions_by_weekday.png)
 
-| Day | Sessions | Days in period | Average per day |
-|-----|---------:|---------------:|----------------:|
-| Monday | 15,794 | 13 | 1,215 |
-| Tuesday | 17,343 | 13 | 1,334 |
-| Wednesday | 16,217 | 13 | 1,247 |
-| Thursday | 15,223 | 13 | 1,171 |
-| Friday | 14,514 | 13 | 1,116 |
-| Saturday | 10,409 | 14 | 744 |
-| Sunday | 9,599 | 13 | 738 |
+| Day (UTC) | Sessions |
+|-----------|---------:|
+| Monday | 15,794 |
+| Tuesday | 17,343 |
+| Wednesday | 16,217 |
+| Thursday | 15,223 |
+| Friday | 14,514 |
+| Saturday | 10,409 |
+| Sunday | 9,599 |
 
-**Conclusions**
-
-- Traffic peaks on Tuesday and falls steadily until the weekend, so a launch early in the week reaches more visitors.
-- Saturday and Sunday perform the same. Saturday has a higher total only because the period contains one more
-  Saturday than any other day.
+**Conclusion:** traffic peaks on Tuesday and falls steadily until the weekend.
 
 > **Pending:** line chart of sessions by date, to show how traffic evolves over the three months.
 
@@ -117,8 +126,11 @@ To be written once the channel analysis is complete.
 ## 7. Limitations
 
 - **No cost data.** The report can show which channel sells more, not which one is more profitable.
-- **Days are in UTC.** Visits made in the evening in the US count towards the following day, so results by day are
-  approximate from a local point of view.
+- **Days are in UTC, not in US local time.** A day in UTC ends at 4 or 5 p.m. Pacific Time, so evening visits in the US
+  count towards the following day. The drop at the weekend is large, but the order of Monday and Tuesday could change
+  in local time and should be confirmed before acting on it.
+- **The first and last days are partial in UTC.** The data appears to be cut by Pacific Time dates, so in UTC the
+  last hours of December 31 fall on January 1, 2017.
 - **One quarter only.** October to December includes the holiday season and may not represent the rest of the year.
 - **Patterns, not causes.** The data shows when customers visit and buy, but does not explain why.
 
