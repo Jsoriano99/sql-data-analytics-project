@@ -11,13 +11,14 @@
 ## 1. Executive summary
 
 The marketing team needs to know which acquisition channels drive sales, and to be able to prove it to leadership.
-This report builds towards that answer. The findings so far describe when customers visit, when they buy and where mobile revenue comes from:
+This report builds towards that answer. The findings so far describe when customers visit, when they buy, and which devices and regions bring revenue:
 
 - **Traffic grows for the holiday season.** Sessions rise from late November, peak on Monday, December 19, and fall
   before Christmas.
 - **Traffic is concentrated on working days.** An average weekday brings about 1,217 sessions, against 740 on a
   weekend day (39% fewer). Monday and Tuesday are the busiest days.
 - **Monday combines high traffic with the best conversion rate:** 3.46%, against 3.05% for the whole period.
+- **Mobile is underused as a sales channel.** It brings 24% of sessions but less than 5% of revenue.
 - **Washington and Illinois stand out on mobile.** Together they bring 5% of mobile sessions and 20% of mobile revenue.
 
 The comparison between channels, which answers the main business question, is still to come (section 5).
@@ -108,7 +109,24 @@ with the fewest visits and the lowest conversion rate.
 
 *Query: [engagement and monetization by day](04-modeling-analysis/sql/03_business_insights.sql)*
 
-### 4.3 Mobile engagement and monetization by region
+### 4.3 Engagement and monetization by device
+
+**Question:** which devices bring visits, and which bring revenue?
+
+![Bar chart comparing the share of sessions and revenue by device. Mobile has 24.4% of sessions and 4.7% of revenue.](assets/share_by_device.png)
+
+| Device | Sessions | Share of sessions | Revenue | Share of revenue | Revenue per session |
+|--------|---------:|------------------:|--------:|-----------------:|--------------------:|
+| Desktop | 71,237 | 71.9% | $379,647 | 94.4% | $5.33 |
+| Mobile | 24,215 | 24.4% | $18,958 | 4.7% | $0.78 |
+| Tablet | 3,647 | 3.7% | $3,377 | 0.8% | $0.93 |
+| **Total** | **99,099** | **100%** | **$401,982** | **100%** | **$4.06** |
+
+**Conclusion:** one in four visits comes from a mobile phone, but mobile generates less than 5% of revenue. A desktop
+visit is worth almost seven times as much. Improving the mobile shopping experience should be a priority, starting with a
+review of where mobile visitors leave before buying.
+
+### 4.4 Mobile engagement and monetization by region
 
 **Question:** which regions stand out among mobile visitors?
 
@@ -136,7 +154,6 @@ Engineering should review how the region is recorded.
 
 ## 5. Next sections
 
-- Engagement and monetization by device
 - Retention: new and returning visitors
 - Acquisition: visits that leave after one page
 - Acquisition and monetization by channel, **which answers the main business question**
