@@ -4,6 +4,7 @@
 |---|---|
 | **Prepared for** | Head of Marketing, US |
 | **Period covered** | October 1 to December 31, 2016 |
+| **Time zone** | Pacific Time (US) |
 | **Status** | Work in progress: sections 1 to 4 drafted, sections 5 and 6 pending |
 | **Last updated** | December 28, 2026 |
 
@@ -12,11 +13,11 @@
 The marketing team needs to know which acquisition channels drive sales, and to be able to prove it to leadership.
 This report builds towards that answer. The findings so far describe when customers visit and when they buy:
 
-- **Traffic is concentrated on working days** and drops at the weekend. Tuesday has the most sessions, counting days
-  in UTC.
-- **About 3 in every 100 sessions end in a purchase:** 3,020 conversions from 99,099 sessions (3.05%).
-- **The busiest day is not the one that converts best.** Monday shows the highest conversion rate and the weekend
-  the lowest *(preliminary, see section 4.2)*.
+- **Traffic grows for the holiday season.** Sessions rise from late November, peak on Monday, December 19, and fall
+  before Christmas.
+- **Traffic is concentrated on working days.** An average weekday brings about 1,217 sessions, against 740 on a
+  weekend day (39% fewer). Monday and Tuesday are the busiest days.
+- **Monday combines high traffic with the best conversion rate:** 3.46%, against 3.05% for the whole period.
 
 The comparison between channels, which answers the main business question, is still to come (section 5).
 
@@ -51,22 +52,13 @@ The analysis uses three monthly files of US website sessions, combined into a si
 | Does the visit ID identify a session on its own? | No, some are repeated | Combine visitor ID and visit ID into one session key |
 | Is the combined key unique? | All but 2 keys, which appear twice each | Keep all rows and count each key as one session |
 
-### Time zone
+**Repeated keys.** Both belong to visits that were in progress at midnight, Pacific Time, on the last day of a month
+(October 31 and November 30). The visit was recorded in two rows, one in each monthly file, so they are not loading
+errors. The dataset therefore contains **99,099 unique sessions**.
 
-The timestamps are stored in UTC. Two time zones appear in this report, each for a reason:
-
-| Where | Time zone | Why |
-|-------|-----------|-----|
-| Repeated keys (this section) | Pacific Time | The source files appear to be cut at midnight Pacific Time, so the split is only visible in that zone |
-| Results by day (section 4) | UTC | One fixed zone for every query, with no change for daylight saving time |
-
-Totals for the whole period do not depend on the time zone. Results by day do: see section 7.
-
-### Repeated keys
-
-The two repeated keys belong to visits that started minutes before midnight, Pacific Time, on the last day of a
-month. This is consistent with the analytics tool splitting a visit in two when the date changes, so they are not
-loading errors. The dataset therefore contains **99,099 unique sessions**.
+**Time zone.** The timestamps are stored in UTC, but the monthly files are cut at midnight Pacific Time: counted in that
+zone, the rows of each month match its file exactly. This report counts days in Pacific Time, adjusted for the end of
+daylight saving time on November 6. Totals for the whole period are the same in any time zone.
 
 *Queries: [database setup and load](02-data-strategy-collection/sql/01_setup_and_load.sql) ·
 [data exploration](03-data-preparation-exploration/sql/02_data_exploration.sql)*
@@ -77,37 +69,41 @@ loading errors. The dataset therefore contains **99,099 unique sessions**.
 
 **Question:** when do customers visit the website?
 
-![Bar chart of unique sessions by day of the week. Tuesday is highest with 17,343 and Sunday lowest with 9,599.](assets/sessions_by_weekday.png)
+![Line chart of unique sessions per day. Sessions peak at 2,001 on December 19 and drop to 552 on December 24.](assets/sessions_by_date.png)
 
-| Day (UTC) | Sessions |
-|-----------|---------:|
-| Monday | 15,794 |
-| Tuesday | 17,343 |
-| Wednesday | 16,217 |
-| Thursday | 15,223 |
-| Friday | 14,514 |
-| Saturday | 10,409 |
-| Sunday | 9,599 |
+**Conclusion:** daily traffic averages about 1,000 sessions in October and November and 1,217 in December. The busiest
+day is Monday, December 19 (2,001 sessions), and traffic falls before Christmas. The regular dips are weekends.
 
-**Conclusion:** traffic peaks on Tuesday and falls steadily until the weekend.
+![Bar chart of unique sessions by day of the week. Tuesday has 17,055, Monday 17,018 and Saturday, the lowest, 9,910.](assets/sessions_by_weekday.png)
 
-> **Pending:** line chart of sessions by date, to show how traffic evolves over the three months.
+**Conclusion:** Monday and Tuesday are practically tied as the busiest days, and traffic falls
+until Saturday. A launch
+early in the week reaches more visitors.
 
-*Query: [engagement by day](04-modeling-analysis/sql/03_business_insights.sql)*
+*Query: [engagement by day](04-modeling-analysis/sql/03_business_insights.sql) ·
+Data: [sessions by date](04-modeling-analysis/results/sessions_by_date.csv)*
 
 ### 4.2 Engagement and monetization by day
 
 **Question:** are the busiest days also the ones that sell the most?
 
-Across the whole period, 3,020 of 99,099 sessions ended in a purchase, a conversion rate of **3.05%**.
+![Bar chart of conversion rate by day of the week. Monday is highest with 3.46% and Saturday lowest with 2.33%.](assets/conversion_rate_by_weekday.png)
 
-**Conclusions** *(preliminary)*
+| Day | Sessions | Conversions | Conversion rate |
+|-----|---------:|------------:|----------------:|
+| Monday | 17,018 | 589 | 3.46% |
+| Tuesday | 17,055 | 507 | 2.97% |
+| Wednesday | 15,875 | 472 | 2.97% |
+| Thursday | 15,158 | 468 | 3.09% |
+| Friday | 14,026 | 457 | 3.26% |
+| Saturday | 9,910 | 231 | 2.33% |
+| Sunday | 10,059 | 296 | 2.94% |
 
-- Monday has the highest conversion rate, although Tuesday brings more visits.
-- The weekend is weakest on both counts: fewer visits, and fewer of them end in a purchase.
+**Conclusion:** Monday is the strongest day, with about as many visits as Tuesday and 82 more
+conversions. Saturday is the weakest,
+with the fewest visits and the lowest conversion rate.
 
-> **Pending:** table and chart by day of the week. The order above comes from a run in a different time zone from the
-> rest of the report, so the exact rates will be added once the UTC figures are available.
+*The daily sessions add up to 99,101 because the two visits split at midnight count once on each day.*
 
 *Query: [engagement and monetization by day](04-modeling-analysis/sql/03_business_insights.sql)*
 
@@ -126,11 +122,8 @@ To be written once the channel analysis is complete.
 ## 7. Limitations
 
 - **No cost data.** The report can show which channel sells more, not which one is more profitable.
-- **Days are in UTC, not in US local time.** A day in UTC ends at 4 or 5 p.m. Pacific Time, so evening visits in the US
-  count towards the following day. The drop at the weekend is large, but the order of Monday and Tuesday could change
-  in local time and should be confirmed before acting on it.
-- **The first and last days are partial in UTC.** The data appears to be cut by Pacific Time dates, so in UTC the
-  last hours of December 31 fall on January 1, 2017.
+- **One time zone for the whole country.** Days follow Pacific Time, so for visitors in the east of the US a day in this
+  report ends at 3 a.m. local time.
 - **One quarter only.** October to December includes the holiday season and may not represent the rest of the year.
 - **Patterns, not causes.** The data shows when customers visit and buy, but does not explain why.
 

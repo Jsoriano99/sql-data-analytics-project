@@ -22,7 +22,8 @@ SELECT COUNT(*) AS total_rows, COUNT(visitid) AS non_null_rows
 FROM gms_project.data_combined;
 
 -- -----------------------------------------------------------------------------
--- 3. Is visitid unique on its own? No: some values are repeated
+-- 3. Is visitid unique on its own?
+--    Result: no, 98,129 different values in 99,101 rows
 -- -----------------------------------------------------------------------------
 SELECT COUNT(visitid) AS total_rows, COUNT(DISTINCT(visitid)) AS unique_visitid
 FROM gms_project.data_combined;
@@ -44,17 +45,17 @@ HAVING COUNT(*) > 1
 LIMIT 5;
 
 -- -----------------------------------------------------------------------------
--- 5. Inspect one repeated key in Pacific Time (UTC-8 in winter)
---    Result: 2016-11-30 23:55:25 and 2016-12-01 00:00:17
---    One visit split at midnight, not a duplicate: nothing is deleted.
---    The 8 hours are subtracted only here, because the source files are cut at
---    midnight Pacific Time. Every other query stays in UTC.
+-- 5. Inspect the repeated keys in Pacific Time (7 hours behind UTC until
+--    2016-11-06 09:00 UTC, which is 1478422800, and 8 hours after that)
+--    Result: 2016-10-31 23:58:48 and 2016-11-01 00:00:00
+--            2016-11-30 23:55:25 and 2016-12-01 00:00:17
+--    Visits split at midnight, not duplicates: nothing is deleted.
 -- -----------------------------------------------------------------------------
 SELECT
     CONCAT(fullvisitorid, '-', visitid) AS unique_session_id,
-    DATE_FORMAT(FROM_UNIXTIME(date) - INTERVAL 8 HOUR, '%Y-%m-%d %H:%i:%s') AS date,
+    DATE_FORMAT(FROM_UNIXTIME(date) - INTERVAL IF(date < 1478422800, 7, 8) HOUR, '%Y-%m-%d %H:%i:%s') AS date,
     COUNT(*) AS total_rows
 FROM gms_project.data_combined
 GROUP BY 1, 2
-HAVING unique_session_id = '4961200072408009421-1480578925'
-LIMIT 5;
+HAVING unique_session_id IN ('0368176022600320212-1477983528', '4961200072408009421-1480578925')
+ORDER BY 1, 2;
