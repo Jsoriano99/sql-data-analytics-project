@@ -6,6 +6,8 @@ The project follows the **7-phase Data Analytics Framework** step by step. Each 
 
 > The explanations inside each phase are written in Spanish, with an English summary at the end of each one.
 
+**[Read the report](REPORT.md)**: findings and charts so far, written for the Head of Marketing.
+
 ## The business problem
 
 The US marketing team of the **Google Merchandise Store** (Google's online merch shop) invests in many traffic channels but cannot tell which ones actually drive sales, or prove it to leadership.
@@ -20,8 +22,8 @@ The US marketing team of the **Google Merchandise Store** (Google's online merch
 |---|-------|--------|
 | 1 | [Framing the Problem](01-framing-the-problem/) | Completed |
 | 2 | [Data Strategy & Collection](02-data-strategy-collection/) | Completed |
-| 3 | [Data Preparation & Exploration](03-data-preparation-exploration/) | In progress |
-| 4 | [Modeling & Analysis](04-modeling-analysis/) | Pending |
+| 3 | [Data Preparation & Exploration](03-data-preparation-exploration/) | Completed |
+| 4 | [Modeling & Analysis](04-modeling-analysis/) | In progress |
 | 5 | [Interpretation & Insights](05-interpretation-insights/) | Pending |
 | 6 | [Communication & Decision Support](06-communication-decision-support/) | Pending |
 | 7 | [Deployment & Maintenance](07-deployment-maintenance/) | Pending |
