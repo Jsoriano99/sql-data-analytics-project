@@ -11,13 +11,14 @@
 ## 1. Executive summary
 
 The marketing team needs to know which acquisition channels drive sales, and to be able to prove it to leadership.
-This report builds towards that answer. The findings so far describe when customers visit and when they buy:
+This report builds towards that answer. The findings so far describe when customers visit, when they buy and where mobile revenue comes from:
 
 - **Traffic grows for the holiday season.** Sessions rise from late November, peak on Monday, December 19, and fall
   before Christmas.
 - **Traffic is concentrated on working days.** An average weekday brings about 1,217 sessions, against 740 on a
   weekend day (39% fewer). Monday and Tuesday are the busiest days.
 - **Monday combines high traffic with the best conversion rate:** 3.46%, against 3.05% for the whole period.
+- **Washington and Illinois stand out on mobile.** Together they bring 5% of mobile sessions and 20% of mobile revenue.
 
 The comparison between channels, which answers the main business question, is still to come (section 5).
 
@@ -107,10 +108,35 @@ with the fewest visits and the lowest conversion rate.
 
 *Query: [engagement and monetization by day](04-modeling-analysis/sql/03_business_insights.sql)*
 
+### 4.3 Mobile engagement and monetization by region
+
+**Question:** which regions stand out among mobile visitors?
+
+![Bar chart comparing the share of mobile sessions and mobile revenue by region. Washington has 1.4% of sessions and 11.2% of revenue; Illinois has 3.2% and 8.8%.](assets/mobile_share_by_region.png)
+
+| Region | Sessions | Share of sessions | Revenue | Share of revenue | Revenue per session |
+|--------|---------:|------------------:|--------:|-----------------:|--------------------:|
+| California | 4,974 | 20.5% | $6,712 | 35.4% | $1.35 |
+| New York | 1,320 | 5.5% | $567 | 3.0% | $0.43 |
+| Texas | 995 | 4.1% | $178 | 0.9% | $0.18 |
+| Illinois | 766 | 3.2% | $1,673 | 8.8% | $2.18 |
+| Washington | 334 | 1.4% | $2,124 | 11.2% | $6.36 |
+| Unknown region | 14,270 | 58.9% | $7,062 | 37.3% | $0.49 |
+| **All mobile** | **24,215** | **100%** | **$18,958** | **100%** | **$0.78** |
+
+*The five regions with the most mobile sessions, plus sessions without a region. The other regions are included in the total.*
+
+**Conclusion:** Washington and Illinois bring few mobile visits but a large share of mobile revenue, so each visit there is
+worth more than average. New York and Texas show the opposite: more visits, little revenue. This makes Washington and
+Illinois good candidates for a small regional campaign, to test whether revenue grows with traffic before moving more
+budget.
+
+**Limitation:** 59% of mobile sessions have no region, so the real weight of each region could be different. Data
+Engineering should review how the region is recorded.
+
 ## 5. Next sections
 
 - Engagement and monetization by device
-- Engagement and monetization by region
 - Retention: new and returning visitors
 - Acquisition: visits that leave after one page
 - Acquisition and monetization by channel, **which answers the main business question**
