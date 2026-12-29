@@ -22,7 +22,7 @@ Script: [`sql/02_data_exploration.sql`](sql/02_data_exploration.sql)
 | Fijar `time_zone = '+00:00'` (UTC) | `FROM_UNIXTIME` usa la zona horaria de la conexión. Sin fijarla, cada ordenador daría un resultado distinto. |
 | Contar los días en hora de California | El stakeholder está en California y el informe debe usar su calendario. Además, los archivos están cortados a medianoche de California. En UTC, la noche del lunes contaría como martes. Se restan 7 horas hasta el 6 de noviembre y 8 después, por el cambio de hora. |
 
-Los valores vacíos de `region` se revisarán en el análisis por región.
+Muchas sesiones no tienen región (el 59 % en móvil). El [informe](../REPORT.md) lo indica como limitación.
 
 ## Summary (EN)
 

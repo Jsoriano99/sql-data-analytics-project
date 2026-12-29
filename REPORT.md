@@ -85,8 +85,7 @@ day is Monday, December 19 (2,001 sessions), and traffic falls before Christmas.
 
 ![Bar chart of unique sessions by day of the week. Tuesday has 17,055, Monday 17,018 and Saturday, the lowest, 9,910.](assets/sessions_by_weekday.png)
 
-**Conclusion:** Monday and Tuesday are practically tied as the busiest days, and traffic falls
-until Saturday. A launch
+**Conclusion:** Monday and Tuesday are practically tied as the busiest days, and traffic falls until Saturday. A launch
 early in the week reaches more visitors.
 
 *Query: [engagement by day](04-modeling-analysis/sql/03_business_insights.sql) ·
@@ -108,10 +107,9 @@ Data: [sessions by date](04-modeling-analysis/results/sessions_by_date.csv)*
 | Saturday | 9,910 | 231 | 2.33% |
 | Sunday | 10,059 | 296 | 2.94% |
 
-**Conclusion:** Monday is the strongest day, with about as many visits as Tuesday and 82 more
-conversions. Saturday is the weakest,
-with the fewest visits and the lowest conversion rate. The data does not explain why Monday converts better, so this
-report does not base any recommendation on it.
+**Conclusion:** Monday is the strongest day, with about as many visits as Tuesday and 82 more conversions. Saturday is the
+weakest, with the fewest visits and the lowest conversion rate. The data does not explain why Monday converts better, so
+this report does not base any recommendation on it.
 
 *The daily sessions add up to 99,101 because the two visits split at midnight count once on each day.*
 
