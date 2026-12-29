@@ -20,7 +20,7 @@ Script: [`sql/02_data_exploration.sql`](sql/02_data_exploration.sql)
 | No borrar las 2 claves repetidas | Son visitas que empezaron justo antes de medianoche (hora de California) y quedaron partidas en dos filas. No son duplicados. |
 | Contar con `COUNT(DISTINCT unique_session_id)` | Así cada visita partida cuenta una vez: 99.099 sesiones únicas. |
 | Fijar `time_zone = '+00:00'` (UTC) | `FROM_UNIXTIME` usa la zona horaria de la conexión. Sin fijarla, cada ordenador daría un resultado distinto. |
-| Contar los días en hora de California | Los archivos están cortados a medianoche de California. En UTC, la noche del lunes contaría como martes. Se restan 7 horas hasta el 6 de noviembre y 8 después, por el cambio de hora. |
+| Contar los días en hora de California | El stakeholder está en California y el informe debe usar su calendario. Además, los archivos están cortados a medianoche de California. En UTC, la noche del lunes contaría como martes. Se restan 7 horas hasta el 6 de noviembre y 8 después, por el cambio de hora. |
 
 Los valores vacíos de `region` se revisarán en el análisis por región.
 

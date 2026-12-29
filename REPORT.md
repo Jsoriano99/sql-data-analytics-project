@@ -6,7 +6,7 @@
 | **Period covered** | October 1 to December 31, 2016 |
 | **Time zone** | Pacific Time (US) |
 | **Status** | Work in progress: findings drafted, recommendations pending |
-| **Last updated** | December 28, 2026 |
+| **Last updated** | December 29, 2026 |
 
 ## 1. Executive summary
 
@@ -61,9 +61,10 @@ The analysis uses three monthly files of US website sessions, combined into a si
 (October 31 and November 30). The visit was recorded in two rows, one in each monthly file, so they are not loading
 errors. The dataset therefore contains **99,099 unique sessions**.
 
-**Time zone.** The timestamps are stored in UTC, but the monthly files are cut at midnight Pacific Time: counted in that
-zone, the rows of each month match its file exactly. This report counts days in Pacific Time, adjusted for the end of
-daylight saving time on November 6. Totals for the whole period are the same in any time zone.
+**Time zone.** This report counts days in Pacific Time, because the stakeholder is based in California and the results
+should follow the calendar their team works with. It also matches the source: timestamps are stored in UTC, but the
+monthly files are cut at midnight Pacific Time, and in that zone the rows of each month match its file exactly. Days are
+adjusted for the end of daylight saving time on November 6. Totals for the whole period are the same in any time zone.
 
 *Queries: [database setup and load](02-data-strategy-collection/sql/01_setup_and_load.sql) ·
 [data exploration](03-data-preparation-exploration/sql/02_data_exploration.sql)*
