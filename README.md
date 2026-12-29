@@ -23,10 +23,10 @@ The US marketing team of the **Google Merchandise Store** (Google's online merch
 | 1 | [Framing the Problem](01-framing-the-problem/) | Completed |
 | 2 | [Data Strategy & Collection](02-data-strategy-collection/) | Completed |
 | 3 | [Data Preparation & Exploration](03-data-preparation-exploration/) | Completed |
-| 4 | [Modeling & Analysis](04-modeling-analysis/) | In progress |
-| 5 | [Interpretation & Insights](05-interpretation-insights/) | In progress |
-| 6 | [Communication & Decision Support](06-communication-decision-support/) | In progress |
-| 7 | [Deployment & Maintenance](07-deployment-maintenance/) | Pending |
+| 4 | [Modeling & Analysis](04-modeling-analysis/) | Completed |
+| 5 | [Interpretation & Insights](05-interpretation-insights/) | Completed |
+| 6 | [Communication & Decision Support](06-communication-decision-support/) | Completed |
+| 7 | [Deployment & Maintenance](07-deployment-maintenance/) | Not applicable (one-off analysis) |
 
 ## Tools
 

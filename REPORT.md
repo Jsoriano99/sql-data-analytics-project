@@ -5,7 +5,7 @@
 | **Prepared for** | Head of Marketing, US |
 | **Period covered** | October 1 to December 31, 2016 |
 | **Time zone** | Pacific Time (US) |
-| **Status** | Findings and recommendations complete; queries for sections 4.3 to 4.8 to be added |
+| **Status** | Final, based on the data available for the period |
 | **Last updated** | December 29, 2026 |
 
 ## 1. Executive summary
