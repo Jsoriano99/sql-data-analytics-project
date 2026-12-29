@@ -5,7 +5,7 @@
 | **Prepared for** | Head of Marketing, US |
 | **Period covered** | October 1 to December 31, 2016 |
 | **Time zone** | Pacific Time (US) |
-| **Status** | Findings complete; recommendations in draft; queries for sections 4.3 to 4.8 to be added |
+| **Status** | Findings and recommendations complete; queries for sections 4.3 to 4.8 to be added |
 | **Last updated** | December 29, 2026 |
 
 ## 1. Executive summary
@@ -26,8 +26,8 @@ The main findings are:
 - **Mobile is underused as a sales channel.** It brings 24% of sessions but less than 5% of revenue.
 - **Washington and Illinois stand out on mobile.** Together they bring 5% of mobile sessions and 20% of mobile revenue.
 
-**Recommended actions:** grow Referral and fix the first page for Direct visitors, test a mobile campaign in Washington
-and Illinois, and run the main weekly promotion on Mondays (section 5).
+**Recommended actions:** bring more visits from Referral, reduce the bounce rate of Direct, and improve mobile sales,
+starting with a test in Washington and Illinois (section 5).
 
 ## 2. Objective and scope
 
@@ -110,7 +110,8 @@ Data: [sessions by date](04-modeling-analysis/results/sessions_by_date.csv)*
 
 **Conclusion:** Monday is the strongest day, with about as many visits as Tuesday and 82 more
 conversions. Saturday is the weakest,
-with the fewest visits and the lowest conversion rate.
+with the fewest visits and the lowest conversion rate. The data does not explain why Monday converts better, so this
+report does not base any recommendation on it.
 
 *The daily sessions add up to 99,101 because the two visits split at midnight count once on each day.*
 
@@ -237,37 +238,39 @@ Data Engineering should find out where that traffic comes from.
 
 ## 5. Recommendations
 
-Three actions, one for each decision the marketing team can make: which channels to invest in, where to run campaigns and
-when. They were chosen by the revenue at stake, how well the data supports them and whether the team can act on them.
+Three actions, chosen by the revenue at stake, how well the data supports them and whether the team can act on them.
 
-### 5.1 Channels: grow Referral and improve Direct
+### 5.1 Referral: bring more visits
 
-- **Referral: bring more visits.** It already converts at 6.58%, so the goal is volume. First find out which websites send
-  the traffic, which is not recorded in 85% of sessions, and then expand partnerships with the ones that sell most.
-- **Direct: keep more of the visits it already has.** It brings 31% of revenue, but 46% of its visits leave after one page.
-  Review the pages where these visitors land and test improvements.
+Referral has the best conversion rate (6.58%) and brings 44% of revenue with 22% of sessions, so the goal is volume.
+First find out which websites send the traffic, which is not recorded in 85% of sessions, and then expand partnerships
+with the ones that sell most.
 
-**Measure:** Referral sessions and conversion rate; Direct bounce rate.
+**Measure:** Referral sessions and conversion rate.
 
-### 5.2 Regions: test a mobile campaign in Washington and Illinois
+### 5.2 Direct: keep more of the visits it already has
 
-Mobile visits from these two states are worth more than average: $6.36 and $2.18 per session, against $0.78 for all mobile.
-Start small. Together they bring about 1% of the store's total revenue, and 59% of mobile sessions have no region recorded.
+Direct brings 31% of revenue, but 46% of its visits leave after one page. Review the pages where these visitors land and
+test improvements.
 
-**Measure:** mobile revenue per session in both states during the campaign, compared with the weeks before it.
+**Measure:** Direct bounce rate and conversion rate.
 
-### 5.3 Days: run the main weekly promotion on Mondays
+### 5.3 Mobile: increase the revenue per visit, starting with Washington and Illinois
 
-Monday has the best conversion rate (3.46%, against 3.05% overall) and almost as many visits as Tuesday, the busiest day.
-The data does not explain why Monday converts better, so treat this as a test.
+Mobile brings 24% of sessions but less than 5% of revenue: $0.78 per session, against $5.33 on desktop. Review the mobile
+shopping experience and test a shorter checkout and mobile offers.
 
-**Measure:** Monday conversions and conversion rate, compared with the previous Mondays.
+Washington ($6.36 per session) and Illinois ($2.18) earn the most per mobile visit among the five regions with the most
+mobile sessions, which makes them a good place to test mobile offers. Start small: together they bring about 1% of the
+store's total revenue, and 59% of mobile sessions have no region recorded.
+
+**Measure:** mobile revenue per session, overall and in both states.
 
 ### 5.4 Why not the other options
 
 | Option | What the data shows | Why it is not in the top three |
 |--------|---------------------|--------------------------------|
-| Mobile experience | 24% of sessions, 5% of revenue | Next in line: the gap is large, but the data does not show what stops mobile visitors from buying. It needs a review of the mobile site first |
+| Monday promotions | Best conversion rate (3.46%) | The data does not explain why Monday converts better, so it is reported as an observation only |
 | Retention | 80% of visitors came only once | The effect of returning visitors on revenue has not been measured yet |
 | Organic Search | 40% of sessions, 20% of revenue, 2.17% conversion | Important to maintain, but the data shows no specific problem to fix |
 | Paid Search and Display | 5% of revenue together | Without the cost of the ads, there is no way to know if they are profitable |
