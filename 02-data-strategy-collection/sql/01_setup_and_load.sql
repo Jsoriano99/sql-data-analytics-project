@@ -17,7 +17,8 @@ USE gms_project;
 --    Data types are chosen by meaning, not by how the value looks:
 --    - fullvisitorid is an identifier, not a quantity -> text. As a number it
 --      would lose leading zeros, and some values exceed the BIGINT maximum.
---    - transactionrevenue reaches 2,742,050,000 (revenue x 10^6) -> BIGINT.
+--    - transactionrevenue reaches 7,003,500,000 (revenue x 10^6) and does
+--      not fit in INT -> BIGINT.
 --    - date / visitid are Unix timestamps (seconds) -> BIGINT.
 -- -----------------------------------------------------------------------------
 DROP TABLE IF EXISTS data_10, data_11, data_12, data_combined;

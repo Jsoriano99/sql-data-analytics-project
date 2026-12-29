@@ -31,7 +31,7 @@ dispositivo, región, páginas vistas, bounce, transacciones e ingresos.
 | Decisión | Por qué |
 |----------|---------|
 | `fullvisitorid` como texto (`VARCHAR`) | Es un identificador, no una cantidad: nunca se suma ni se promedia. Como número perdería los ceros a la izquierda y algunos valores superan el máximo de `BIGINT`. |
-| `transactionrevenue` como `BIGINT` | Los ingresos vienen multiplicados por 10⁶ y llegan a 2.742.050.000, que no cabe en `INT`. |
+| `transactionrevenue` como `BIGINT` | Los ingresos vienen multiplicados por 10⁶ y llegan a 7.003.500.000, que no cabe en `INT`. |
 | `date` y `visitid` como `BIGINT` | Son marcas de tiempo Unix (segundos desde 1970); se convierten a fecha en la exploración. |
 | `UNION ALL` y no `UNION` | `UNION` elimina filas repetidas sin avisar. Los posibles duplicados se investigan en la fase de exploración, no se borran a ciegas. Además es más rápido. |
 | Validar el recuento de filas tras cada carga | Detecta cargas incompletas o duplicadas antes de empezar el análisis. |

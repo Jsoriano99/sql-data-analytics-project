@@ -1,3 +1,3 @@
 # Phase 7: Deployment & Maintenance
 
-Not started yet. This phase begins once the previous one is complete.
+Not applicable. This is a one-off analysis of a fixed dataset (October to December 2016), so there is no pipeline or dashboard to maintain.

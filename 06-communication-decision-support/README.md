@@ -1,3 +1,3 @@
 # Phase 6: Communication & Decision Support
 
-Not started yet. This phase begins once the previous one is complete.
+The executive summary and the recommendations are in the [report](../REPORT.md).
