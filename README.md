@@ -6,7 +6,7 @@ The project follows the **7-phase Data Analytics Framework** step by step. Each 
 
 > The explanations inside each phase are written in Spanish, with an English summary at the end of each one.
 
-**[Read the report](REPORT.md)**: findings and charts so far, written for the Head of Marketing.
+**[Read the report](REPORT.md)**: findings, charts and recommendations, written for the Head of Marketing.
 
 ## The business problem
 

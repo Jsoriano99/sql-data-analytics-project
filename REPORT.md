@@ -5,7 +5,7 @@
 | **Prepared for** | Head of Marketing, US |
 | **Period covered** | October 1 to December 31, 2016 |
 | **Time zone** | Pacific Time (US) |
-| **Status** | Work in progress: findings drafted, recommendations pending |
+| **Status** | Findings and recommendations complete; queries for sections 4.3 to 4.8 to be added |
 | **Last updated** | December 29, 2026 |
 
 ## 1. Executive summary
@@ -25,6 +25,9 @@ The main findings are:
 - **Monday combines high traffic with the best conversion rate:** 3.46%, against 3.05% for the whole period.
 - **Mobile is underused as a sales channel.** It brings 24% of sessions but less than 5% of revenue.
 - **Washington and Illinois stand out on mobile.** Together they bring 5% of mobile sessions and 20% of mobile revenue.
+
+**Recommended actions:** grow Referral and fix the first page for Direct visitors, test a mobile campaign in Washington
+and Illinois, and run the main weekly promotion on Mondays (section 5).
 
 ## 2. Objective and scope
 
@@ -127,7 +130,7 @@ with the fewest visits and the lowest conversion rate.
 | **Total** | **99,099** | **100%** | **$401,982** | **100%** | **$4.06** |
 
 **Conclusion:** one in four visits comes from a mobile phone, but mobile generates less than 5% of revenue. A desktop
-visit is worth almost seven times as much. Improving the mobile shopping experience is the clearest opportunity: start
+visit is worth almost seven times as much. Improving the mobile shopping experience is a clear opportunity: start
 with an easier site to use on a phone, a shorter checkout and offers for mobile visitors. A dedicated app is worth
 considering only once those changes show results. The data does not explain why mobile sells less, so each change should
 be tested.
@@ -234,7 +237,41 @@ Data Engineering should find out where that traffic comes from.
 
 ## 5. Recommendations
 
-To be written with the final conclusions of the project.
+Three actions, one for each decision the marketing team can make: which channels to invest in, where to run campaigns and
+when. They were chosen by the revenue at stake, how well the data supports them and whether the team can act on them.
+
+### 5.1 Channels: grow Referral and improve Direct
+
+- **Referral: bring more visits.** It already converts at 6.58%, so the goal is volume. First find out which websites send
+  the traffic, which is not recorded in 85% of sessions, and then expand partnerships with the ones that sell most.
+- **Direct: keep more of the visits it already has.** It brings 31% of revenue, but 46% of its visits leave after one page.
+  Review the pages where these visitors land and test improvements.
+
+**Measure:** Referral sessions and conversion rate; Direct bounce rate.
+
+### 5.2 Regions: test a mobile campaign in Washington and Illinois
+
+Mobile visits from these two states are worth more than average: $6.36 and $2.18 per session, against $0.78 for all mobile.
+Start small. Together they bring about 1% of the store's total revenue, and 59% of mobile sessions have no region recorded.
+
+**Measure:** mobile revenue per session in both states during the campaign, compared with the weeks before it.
+
+### 5.3 Days: run the main weekly promotion on Mondays
+
+Monday has the best conversion rate (3.46%, against 3.05% overall) and almost as many visits as Tuesday, the busiest day.
+The data does not explain why Monday converts better, so treat this as a test.
+
+**Measure:** Monday conversions and conversion rate, compared with the previous Mondays.
+
+### 5.4 Why not the other options
+
+| Option | What the data shows | Why it is not in the top three |
+|--------|---------------------|--------------------------------|
+| Mobile experience | 24% of sessions, 5% of revenue | Next in line: the gap is large, but the data does not show what stops mobile visitors from buying. It needs a review of the mobile site first |
+| Retention | 80% of visitors came only once | The effect of returning visitors on revenue has not been measured yet |
+| Organic Search | 40% of sessions, 20% of revenue, 2.17% conversion | Important to maintain, but the data shows no specific problem to fix |
+| Paid Search and Display | 5% of revenue together | Without the cost of the ads, there is no way to know if they are profitable |
+| Social and Affiliates | 8% of sessions, 0.2% of revenue | They barely sell. No extra investment until there is a clear reason |
 
 ## 6. Limitations
 
